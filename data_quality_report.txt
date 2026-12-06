@@ -1,0 +1,11 @@
+Rows and columns: (43, 7)
+Missing values per column: amount 4, customer_id 2, branch 1
+NaN amounts after coercion: 5
+missing values: 6 - ['T1026', 'T1027', 'T1028', 'T1029', 'T1030', 'T1035']
+duplicate rows: 3 - ['T1007', 'T1007', 'T1021']
+bad dates: 2 - ['T1031', 'T1032']
+broken amounts: 1 - ['T1034']
+negative amounts: 2 - ['T1036', 'T1037']
+bad status: 2 - ['T1038', 'T1039']
+bad currency: 2 - ['T1039', 'T1040']
+Data Quality Score: 60.5% (26 of 43 rows clean)

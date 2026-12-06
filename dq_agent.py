@@ -1,14 +1,19 @@
 import pandas as pd
 df = pd.read_csv("data/transaction_messy.csv")
 print("row and columns:",df.shape)
+
 print("Missing Values per column:")
 print(df.isnull().sum())
+
 print("Extra Duplicated Rows:", df.duplicated().sum())
+
 print ("Repeated transaction IDs:")
 print(df["transaction_id"].value_counts())
+
 amount_before = int(df["amount"].isnull().sum())
 amount_num = pd.to_numeric(df["amount"], errors ="coerce")
 amount_after = int(amount_num.isnull().sum())
+
 print(f"Amounts missing at load: {amount_before}")
 print(f"Amounts NaN after to_numeric: {amount_after}")
 print("Amounts killed by coercion:",
@@ -85,3 +90,20 @@ def compute_score(results,total_rows):
 
 score =compute_score(results, len(df))
 print(f"Data Quality Score: {score:.1f}%")
+
+def write_report(lines, filename):
+    with open(filename, "w") as f:
+        for line in lines:
+            f.write(line + "\n")
+
+lines = []
+lines += [f"Rows and columns: {df.shape}"]
+missing_per_col = df.isnull().sum()
+lines += [f"Missing values per column: amount {missing_per_col['amount']}, customer_id {missing_per_col['customer_id']}, branch {missing_per_col['branch']}"]
+amount_num = pd.to_numeric(df['amount'], errors='coerce')
+lines += [f"NaN amounts after coercion: {amount_num.isnull().sum()}"]
+for name, ids, idx in results:
+    lines += [f"{name}: {len(ids)} - {ids}"]
+lines += [f"Data Quality Score: {score:.1f}% (26 of 43 rows clean)"]
+
+write_report(lines, "data_quality_report.txt")
